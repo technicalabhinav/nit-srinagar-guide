@@ -3,99 +3,489 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NIT Srinagar Admission Guide (Unofficial)</title>
-<meta name="description" content="Unofficial student guide to NIT Srinagar: admissions, branches, hostel life and FAQs.">
+<meta name="description" content="Unofficial NIT Srinagar student hub for admissions, campus life, academics and careers.">
+<title>NIT Student Hub | Unofficial Student Guide</title>
 <style>
-  :root{--lake:#123f4a;--chinar:#a8381f;--mist:#eef4f4;--ink:#17262a;--white:#fff}
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;font-family:system-ui,sans-serif;line-height:1.6;background:var(--mist);color:var(--ink)}
-  nav{position:sticky;top:0;background:var(--lake);display:flex;flex-wrap:wrap;gap:16px;padding:12px 20px}
-  nav a{color:var(--white);text-decoration:none}
-  header{background:var(--lake);color:var(--white);padding:56px 20px;border-bottom:8px solid var(--chinar)}
-  header div,section,footer{max-width:760px;margin:auto}
-  h1{font-family:Georgia,serif;font-size:clamp(2rem,7vw,3.2rem);line-height:1.15;margin:0 0 12px}
-  h2{font-family:Georgia,serif;color:var(--chinar)}
-  section{padding:24px 20px;scroll-margin-top:90px}
-  ul{padding-left:20px}
-  a{color:var(--chinar)}
-  details{background:var(--white);border-radius:6px;padding:12px 16px;margin-bottom:10px}
-  summary{cursor:pointer;font-weight:600}
-  footer{padding:24px 20px;font-size:.9rem}
+:root{
+  --bg:#f3f6fc;--surface:#fff;--ink:#172540;--muted:#64748b;
+  --primary:#2454b5;--soft:#e9f0ff;--border:#dfe6f2;
+  --shadow:0 8px 25px rgba(27,50,90,.07)
+}
+body.dark{
+  --bg:#101827;--surface:#1c293b;--ink:#edf3ff;
+  --muted:#b2bfd1;--primary:#8eb6ff;--soft:#283d5d;
+  --border:#40506a;--shadow:none
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Arial,sans-serif;line-height:1.6}
+button,input,select,textarea{font:inherit}
+button,a{transition:.15s}
+button{cursor:pointer}
+a{color:var(--primary)}
+.top{background:linear-gradient(120deg,#13295e,#285fc0);color:white;padding:17px max(18px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-size:1.4rem;font-weight:800;letter-spacing:-.5px}
+.brand small{display:block;font-size:.7rem;font-weight:500;letter-spacing:.4px;color:#c9dafa}
+.top button{background:#ffffff22;color:white;border:1px solid #ffffff55;padding:9px 14px;border-radius:10px}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+nav button{border:0;background:transparent;color:inherit;padding:9px 12px;border-radius:9px}
+nav button:hover,.top button:hover{background:#ffffff30}
+.hero{background:linear-gradient(135deg,#142e68,#3169cb);color:white;padding:62px 22px;text-align:center}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.15;margin:0 0 15px}
+.hero p{max-width:650px;margin:0 auto 24px;color:#e1eaff}
+.hero button,.primary{background:#f6c85f!important;color:#172540!important;border:0!important;font-weight:700}
+.hero button{padding:13px 22px;border-radius:11px}
+.wrap{max-width:1120px;margin:auto;padding:32px 18px 60px}
+.section-title{margin:28px 0 18px;font-size:1.55rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}
+.card,.panel{background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:22px;box-shadow:var(--shadow)}
+.card{display:flex;flex-direction:column}
+.card:hover{border-color:var(--primary)}
+.icon{font-size:1.7rem}
+.card h3{margin:12px 0 5px}
+.card p{color:var(--muted);font-size:.93rem;margin:0 0 18px;flex:1}
+.btn{background:var(--primary);color:white;border:0;border-radius:9px;padding:10px 15px;text-align:center}
+body.dark .btn{color:#102039}
+.btn:hover{filter:brightness(.92)}
+.btn.secondary{background:var(--soft);color:var(--primary)}
+.panel{margin:20px 0}
+.topic{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;gap:12px;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:11px;padding:15px;margin:9px 0}
+.topic:hover{background:var(--soft)}
+.back{margin-bottom:20px}
+.muted{color:var(--muted)}
+.note{padding:14px 17px;background:var(--soft);border-radius:10px;border-left:4px solid var(--primary);margin:18px 0}
+label{display:block;font-weight:600;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #7ba9ff;outline-offset:2px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}
+.formgrid label{margin:0}
+.formgrid label span{display:block;margin-bottom:5px}
+.result{padding:14px;border-radius:10px;background:var(--soft);margin:12px 0}
+.badge{display:inline-block;padding:3px 9px;border-radius:30px;background:var(--soft);color:var(--primary);font-size:.78rem;font-weight:700}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.gallery figure{margin:0;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.gallery img{display:block;width:100%;height:190px;object-fit:cover}
+.gallery figcaption{padding:10px 13px;font-weight:600}
+.social{display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
+.social a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--ink);padding:12px;min-width:92px}
+.social .symbol{display:grid;place-items:center;width:56px;height:56px;border-radius:17px;background:var(--soft);color:var(--primary);font-size:1.45rem;font-weight:800}
+.social a:hover .symbol{background:var(--primary);color:white}
+footer{text-align:center;background:var(--surface);border-top:1px solid var(--border);padding:25px 16px;color:var(--muted);font-size:.88rem}
+.hidden{display:none!important}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+details{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:13px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+hr{border:0;border-top:1px solid var(--border);margin:22px 0}
+@media(max-width:600px){.hero{padding:42px 18px}.wrap{padding:20px 14px 40px}.top{padding:14px}.card{padding:18px}}
 </style>
 </head>
 <body>
-
-<nav>
-  <a href="#admission">Admission</a>
-  <a href="#branches">Branches</a>
-  <a href="#campus">Campus life</a>
-  <a href="#faq">FAQ</a>
-</nav>
-
-<header>
-  <div>
-    <h1>Joining NIT Srinagar? Start here.</h1>
-    <p>An unofficial guide by students, for future students. The campus is at Hazratbal, beside Dal Lake.</p>
+<header class="top">
+  <div class="brand">NIT Student Hub
+    <small>UNOFFICIAL STUDENT PLATFORM</small>
   </div>
+  <nav aria-label="Main navigation">
+    <button type="button" onclick="go('home')">Home</button>
+    <button type="button" onclick="go('admission')">Admission</button>
+    <button type="button" onclick="go('campus')">Campus</button>
+    <button type="button" onclick="go('academics')">Academics</button>
+    <button type="button" onclick="go('career')">Career</button>
+  </nav>
+  <button type="button" id="themeBtn">☾ Dark Mode</button>
 </header>
 
-<section id="admission">
-  <h2>How to get admission</h2>
-  <ol>
-    <li>Appear for JEE Main.</li>
-    <li>Register for JoSAA counselling and fill your choices.</li>
-    <li>Check CSAB special rounds if seats remain.</li>
-    <li>Report and verify documents as instructed.</li>
-  </ol>
-  <p>Check cutoffs and dates at <a href="https://josaa.nic.in">JoSAA</a> and <a href="https://csab.nic.in">CSAB</a>. Fees are on the <a href="https://nitsri.ac.in">official NIT Srinagar website</a>.</p>
-</section>
+<div id="hero" class="hero">
+  <h1>Your Campus. Your Future.</h1>
+  <p>One place for admission, campus life, academics, careers and opportunities.</p>
+  <button type="button" onclick="go('predictor')">Explore Branch Predictor →</button>
+</div>
 
-<section id="branches">
-  <h2>B.Tech branches</h2>
-  <ul>
-    <li>Chemical Engineering</li>
-    <li>Civil Engineering</li>
-    <li>Computer Science and Engineering</li>
-    <li>Electrical Engineering</li>
-    <li>Electronics and Communication Engineering</li>
-    <li>Information Technology</li>
-    <li>Mechanical Engineering</li>
-    <li>Metallurgical and Materials Engineering</li>
-  </ul>
-  <p>Confirm the current list and seats on the JoSAA website.</p>
-</section>
+<main class="wrap">
+<div id="home">
+  <h2 class="section-title">Explore NIT Student Hub</h2>
+  <div id="homeCards" class="grid"></div>
 
-<section id="campus">
-  <h2>Campus life</h2>
-  <h2>Campus Photo Gallery</h2>
+  <h2 class="section-title">NIT Srinagar Branch Predictor</h2>
+  <div class="panel">
+    <span class="badge">Admission Tool</span>
+    <h3>Find branches using your JEE Main rank</h3>
+    <p class="muted">Compare your rank with verified previous-year JoSAA and CSAB opening and closing ranks.</p>
+    <button type="button" class="btn" onclick="go('predictor')">Open Predictor →</button>
+  </div>
 
-<img src="images/MainBuilding.jpg"
-     alt="NIT Srinagar Main Building"
-     width="350">
+  <h2 class="section-title">Campus Photo Gallery</h2>
+  <div class="gallery" id="gallery"></div>
+  <p class="muted">Photos will appear when the matching images folder is uploaded with this website.</p>
 
-<img src="images/crickGround.jpg"
-     alt="Cricket Ground"
-     width="350">
+  <h2 class="section-title" style="text-align:center">Help & Support</h2>
+  <p class="muted" style="text-align:center">Connect with students through our community channels.</p>
+  <div class="social" id="social"></div>
+  <div style="text-align:center;margin-top:15px">
+    <button type="button" class="btn secondary" onclick="go('help')">New Student Help & Essentials →</button>
+  </div>
+</div>
 
-<img src="images/DalLake.jpg"
-     alt="Dal Lake"
-     width="350">
+<div id="subpage" class="hidden">
+  <button type="button" class="btn secondary back" onclick="history.back()">← Back</button>
+  <div id="pageBody"></div>
+</div>
+</main>
 
-<img src="images/DalLakee.jpg"
-     alt="Dal Lake View"
-     width="350">
-  <p>Winters are very cold, so pack warm jackets, thermals and waterproof shoes. We will add hostel, mess and club details from students soon.</p>
-</section>
+<footer>
+  <strong>NIT Student Hub</strong><br>
+  Unofficial student-made platform. Not affiliated with or endorsed by NIT Srinagar.<br>
+  Always verify admissions, fees, dates and seat information through official sources.
+</footer>
 
-<section id="faq">
-  <h2>Common questions</h2>
-  <details><summary>Is this the official website?</summary><p>No. It is a student-made guide. Always confirm important details officially.</p></details>
-  <details><summary>Which exam do I need for B.Tech?</summary><p>JEE Main, followed by JoSAA or CSAB counselling.</p></details>
-  <details><summary>What should I bring for winter?</summary><p>Warm layers, a heavy jacket, gloves and waterproof shoes.</p></details>
-</section>
+<script>
+"use strict";
 
-<footer>Unofficial guide. Not run or endorsed by NIT Srinagar.</footer>
+/* WEBSITE CONTENT: EDIT THESE TOPICS LATER */
+const sections=[
+  {id:"admission",title:"Admission Guide",icon:"🎓",desc:"Counselling, documents, reporting and admission information.",
+   topics:["JoSAA & CSAB Counselling","Admission Checklist","Fee Structure & Waivers","Physical Reporting","Important Admission Dates"]},
+  {id:"campus",title:"Campus Life",icon:"🏛",desc:"Explore the campus, hostels, mess and student experiences.",
+   topics:["Interactive Campus Guide","Hostel & Mess Guide","Campus Photo Gallery","Student Experiences","Campus Facilities"]},
+  {id:"academics",title:"Academics",icon:"📚",desc:"Branches, subjects, notes, PYQs and academic resources.",
+   topics:["Branch-wise Syllabus","Notes & PYQs","Semester Planning","Academic Resources"]},
+  {id:"career",title:"Career",icon:"💼",desc:"Placements, internships, higher studies and career preparation.",
+   topics:["Placements","Internships","GATE & Higher Studies","Resume & Interview Preparation"]},
+  {id:"skills",title:"Skills",icon:"💻",desc:"Programming, technology and engineering projects.",
+   topics:["C, C++ & Python","Web Development","Core Engineering Projects","Git & GitHub"]},
+  {id:"opportunities",title:"Opportunities",icon:"🚀",desc:"Scholarships, competitions, research and announcements.",
+   topics:["Scholarships","Hackathons & Competitions","Research Opportunities","Important Announcements"]},
+  {id:"compare",title:"Compare Branches",icon:"⚖",desc:"Compare subjects, careers and higher-study paths.",
+   topics:[]}
+];
 
+const branches=[
+ "Chemical Engineering","Civil Engineering",
+ "Computer Science and Engineering","Electrical Engineering",
+ "Electronics and Communication Engineering","Information Technology",
+ "Mechanical Engineering","Metallurgical and Materials Engineering"
+];
+
+/* Replace empty URLs with your own links later */
+const socialLinks=[
+ {name:"WhatsApp",icon:"☎",url:""},
+ {name:"Instagram",icon:"◎",url:""},
+ {name:"Telegram",icon:"➤",url:""},
+ {name:"YouTube",icon:"▶",url:""}
+];
+
+const photos=[
+ ["Main Building","images/MainBuilding.jpg"],
+ ["Cricket Ground","images/crickGround.jpg"],
+ ["Dal Lake","images/DalLake.jpg"],
+ ["Dal Lake View","images/DalLakee.jpg"]
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+
+function go(path){
+ location.hash="#/"+path;
+ if(location.hash==="#/"+path)route();
+}
+function topicURL(section,index){return section+"/"+index}
+
+function renderHome(){
+ $("homeCards").innerHTML=sections.map(s=>`
+  <article class="card">
+   <div class="icon">${s.icon}</div>
+   <h3>${esc(s.title)}</h3>
+   <p>${esc(s.desc)}</p>
+   <button type="button" class="btn" data-route="${s.id}">Explore →</button>
+  </article>`).join("");
+
+ $("gallery").innerHTML=photos.map(([name,src])=>`
+  <figure><img src="${src}" alt="${esc(name)}" loading="lazy">
+  <figcaption>${esc(name)}</figcaption></figure>`).join("");
+
+ $("social").innerHTML=socialLinks.map(s=>`
+  <a href="${s.url ? esc(s.url) : '#/help'}"
+   ${s.url?'target="_blank" rel="noopener noreferrer"':''}
+   aria-label="${esc(s.name)}">
+   <span class="symbol">${s.icon}</span><span>${esc(s.name)}</span>
+  </a>`).join("");
+}
+
+function sectionPage(s){
+ if(s.id==="compare")return comparePage();
+ return `<h1>${s.icon} ${esc(s.title)}</h1>
+ <p class="muted">${esc(s.desc)}</p>
+ <div class="note">Choose a topic to open its own information page.</div>
+ ${s.topics.map((t,i)=>`
+ <button type="button" class="topic" data-route="${topicURL(s.id,i)}">
+ <span>${esc(t)}</span><span>→</span></button>`).join("")}`;
+}
+
+function topicPage(s,index){
+ const title=s.topics[index];
+ if(!title)return notFound();
+ if(title==="Campus Photo Gallery")
+  return `<h1>Campus Photo Gallery</h1><div class="gallery">
+   ${photos.map(([n,src])=>`<figure><img src="${src}" alt="${esc(n)}"><figcaption>${esc(n)}</figcaption></figure>`).join("")}
+   </div>`;
+
+ return `<h1>${esc(title)}</h1>
+ <p class="muted">${esc(s.title)} / ${esc(title)}</p>
+ <div class="panel">
+ <span class="badge">Content Coming Soon</span>
+ <h2>Information will be added here</h2>
+ <p>This page is ready for verified information, photos, documents and useful links.</p>
+ <p class="muted">Content will be added after verification from official sources or trusted student contributions.</p>
+ </div>
+ <div class="panel"><h3>Useful official sources</h3>
+ <ul>
+ <li><a href="https://nitsri.ac.in/" target="_blank" rel="noopener noreferrer">NIT Srinagar</a></li>
+ <li><a href="https://josaa.nic.in/" target="_blank" rel="noopener noreferrer">JoSAA</a></li>
+ <li><a href="https://csab.nic.in/" target="_blank" rel="noopener noreferrer">CSAB</a></li>
+ </ul></div>`;
+}
+
+function comparePage(){
+ return `<h1>⚖ Compare Branches</h1>
+ <p class="muted">Choose two branches to compare their learning and career pathways.</p>
+ <div class="panel">
+ <div class="two">
+ <label>First branch<select id="branchA">${branches.map((b,i)=>`<option value="${i}">${esc(b)}</option>`).join("")}</select></label>
+ <label>Second branch<select id="branchB">${branches.map((b,i)=>`<option value="${i}" ${i===3?'selected':''}>${esc(b)}</option>`).join("")}</select></label>
+ </div>
+ <button type="button" class="btn" id="compareBtn">Compare</button>
+ <div id="compareResult" aria-live="polite"></div>
+ </div>`;
+}
+
+function helpPage(){
+ return `<h1>Help & Support</h1>
+ <p class="muted">Guidance for new students and campus life.</p>
+ <div class="panel">
+ <h2>New Student Essentials</h2>
+ ${["What to pack for college","Winter clothing and weather","Hostel essentials","First semester preparation","Adjusting to campus life"].map(t=>`
+ <details><summary>${esc(t)}</summary><p class="muted">Information coming soon. Verified guidance will be added here.</p></details>`).join("")}
+ </div>
+ <div class="panel"><h2>Connect With Us</h2>
+ <p>Social media and group links will be added here.</p></div>`;
+}
+
+/* PREDICTOR: NO MADE-UP CUTOFFS
+ CSV columns:
+ counselling,year,round,branch,category,quota,gender,opening,closing
+ JoSAA reserved-category ranks are category ranks.
+ CSAB Special ranks are All India CRL ranks.
+*/
+let cutoffRows=[];
+const csvKey="nit-hub-cutoffs-v1";
+
+function parseCSV(text){
+ const lines=text.replace(/^\uFEFF/,"").trim().split(/\r?\n/);
+ function fields(line){
+  const out=[];let value="",quoted=false;
+  for(let i=0;i<line.length;i++){
+   const c=line[i];
+   if(c==='"'&&quoted&&line[i+1]==='"'){value+='"';i++}
+   else if(c==='"'){quoted=!quoted}
+   else if(c===','&&!quoted){out.push(value.trim());value=""}
+   else value+=c;
+  }
+  if(quoted)throw Error("Unclosed quote in CSV.");
+  out.push(value.trim());return out;
+ }
+ const headers=fields(lines.shift()||"").map(s=>s.toLowerCase());
+ const required=["counselling","year","round","branch","category","quota","gender","opening","closing"];
+ if(!required.every(h=>headers.includes(h)))throw Error("CSV columns must be: "+required.join(", "));
+ const rows=[];
+ for(const line of lines){
+  if(!line.trim())continue;
+  const cells=fields(line),obj={};
+  headers.forEach((h,i)=>obj[h]=cells[i]||"");
+  obj.opening=Number(obj.opening.replace(/,/g,""));
+  obj.closing=Number(obj.closing.replace(/,/g,""));
+  obj.year=Number(obj.year);
+  if(!Number.isSafeInteger(obj.opening)||!Number.isSafeInteger(obj.closing)||
+     obj.opening<=0||obj.closing<obj.opening||
+     !Number.isInteger(obj.year)||obj.year<2000||obj.year>2100)
+     throw Error("Invalid rank or year in CSV.");
+  if(!["JoSAA","CSAB"].includes(obj.counselling)||
+     !["OPEN","EWS","OBC-NCL","SC","ST"].includes(obj.category)||
+     !["HS","OS"].includes(obj.quota)||
+     !["Gender-Neutral","Female-only"].includes(obj.gender)||
+     !obj.round||!obj.branch)
+     throw Error("Invalid counselling, category, quota, gender or branch.");
+  rows.push(obj);
+ }
+ if(!rows.length)throw Error("CSV contains no records.");
+ return rows;
+}
+
+function predictorPage(){
+ return `<h1>🎯 NIT Srinagar Branch Predictor</h1>
+ <p class="muted">Historical cutoff comparison for JoSAA and CSAB.</p>
+ <div class="note"><strong>Important:</strong> This tool needs verified NIT Srinagar cutoff records.
+ It does not fetch official data automatically. No admission guarantee is provided.
+ For JoSAA, use CRL for OPEN and category rank for reserved seats. For CSAB Special, use All India CRL.</div>
+ <div class="panel">
+ <h2>Enter your details</h2>
+ <div class="formgrid">
+ <label><span>JEE Rank</span><input id="rank" type="number" min="1" max="999999999" placeholder="Enter rank"></label>
+ <label><span>Counselling</span><select id="counselling"><option>JoSAA</option><option>CSAB</option></select></label>
+ <label><span>Category</span><select id="category"><option>OPEN</option><option>EWS</option><option>OBC-NCL</option><option>SC</option><option>ST</option></select></label>
+ <label><span>Quota</span><select id="quota"><option value="HS">Home State</option><option value="OS">Other State</option></select></label>
+ <label><span>Seat pool</span><select id="gender"><option>Gender-Neutral</option><option>Female-only</option></select></label>
+ <label><span>Year</span><select id="year"></select></label>
+ <label><span>Round</span><select id="round"></select></label>
+ </div>
+ <p><button type="button" class="btn" id="predictBtn">Check Branches →</button></p>
+ <div id="predictResult" aria-live="polite"></div>
+ </div>
+ <div class="panel">
+ <h2>Load Verified Cutoff Data</h2>
+ <p class="muted">Import a CSV prepared from official NIT Srinagar opening and closing ranks.
+ Data is saved only in this browser. Do not mix JoSAA category ranks with CSAB CRL ranks.</p>
+ <label for="csvFile">Select CSV file</label>
+ <input id="csvFile" type="file" accept=".csv,text/csv">
+ <p><button type="button" class="btn secondary" id="clearData">Remove Imported Data</button></p>
+ <p id="dataStatus" role="status" class="muted"></p>
+ <details><summary>Required CSV format</summary>
+ <p class="muted">Columns: counselling,year,round,branch,category,quota,gender,opening,closing</p>
+ <p class="muted">Use JoSAA or CSAB; HS or OS; Gender-Neutral or Female-only.
+ Round values should match the official dataset. Import only NIT Srinagar rows.
+ Exclude PwD/preparatory rows until those rank systems are separately supported.</p>
+ </details>
+ <p><a href="https://josaa.nic.in/" target="_blank" rel="noopener noreferrer">JoSAA official website ↗</a>
+ &nbsp;|&nbsp;
+ <a href="https://csab.nic.in/" target="_blank" rel="noopener noreferrer">CSAB official website ↗</a></p>
+ </div>`;
+}
+
+function updateFilters(){
+ const c=$("counselling").value;
+ const years=[...new Set(cutoffRows.filter(r=>r.counselling===c).map(r=>r.year))].sort((a,b)=>b-a);
+ const year=$("year"),round=$("round");
+ const oldYear=year.value,oldRound=round.value;
+ year.replaceChildren();
+ for(const y of years){const o=new Option(String(y),String(y));year.add(o)}
+ if(years.includes(Number(oldYear)))year.value=oldYear;
+ const rounds=[...new Set(cutoffRows.filter(r=>r.counselling===c&&r.year===Number(year.value)).map(r=>r.round))];
+ round.replaceChildren();
+ for(const r of rounds)round.add(new Option(r,r));
+ if(rounds.includes(oldRound))round.value=oldRound;
+ if(!years.length){year.add(new Option("No data",""));round.add(new Option("No data",""))}
+}
+
+function predict(){
+ const rank=Number($("rank").value);
+ const out=$("predictResult");
+ if(!Number.isSafeInteger(rank)||rank<1||rank>999999999){
+  out.textContent="Please enter a valid positive rank.";return;
+ }
+ const fields=["counselling","category","quota","gender","round"];
+ const filtered=cutoffRows.filter(r=>
+  r.year===Number($("year").value)&&
+  fields.every(f=>r[f]===$(f)));
+ if(!filtered.length){
+  out.innerHTML='<div class="note">No verified cutoff data available for this selection. Import matching official records first.</div>';
+  return;
+ }
+ const matches=filtered.filter(r=>rank<=r.closing).sort((a,b)=>a.closing-b.closing);
+ const misses=filtered.filter(r=>rank>r.closing).sort((a,b)=>a.closing-b.closing);
+ out.innerHTML=`<h3>Historical comparison</h3>
+ <p class="muted">${matches.length} branch records have closing ranks at or above your rank.
+ This is not a prediction of guaranteed allotment.</p>
+ ${matches.map(r=>`<div class="result"><strong>${esc(r.branch)}</strong>
+ <span class="badge">Within closing rank</span><br>
+ Opening: ${r.opening.toLocaleString()} | Closing: ${r.closing.toLocaleString()}</div>`).join("")}
+ ${!matches.length?'<p>No matching historical closing ranks for your selection.</p>':''}
+ <details><summary>View ${misses.length} records outside the closing rank</summary>
+ ${misses.map(r=>`<p>${esc(r.branch)}: Closing ${r.closing.toLocaleString()}</p>`).join("")}
+ </details>`;
+}
+
+function bindPredictor(){
+ $("counselling").addEventListener("change",updateFilters);
+ $("year").addEventListener("change",updateFilters);
+ $("predictBtn").addEventListener("click",predict);
+ $("csvFile").addEventListener("change",async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+   if(file.size>3*1024*1024)throw Error("CSV must be under 3 MB.");
+   const rows=parseCSV(await file.text());
+   cutoffRows=rows;
+   try{localStorage.setItem(csvKey,JSON.stringify(rows))}
+   catch(err){$("dataStatus").textContent="Loaded, but browser storage is unavailable."}
+   updateFilters();
+   $("dataStatus").textContent=`${rows.length} records loaded. Check source and year before using.`;
+  }catch(err){$("dataStatus").textContent=err.message}
+ });
+ $("clearData").addEventListener("click",()=>{
+  cutoffRows=[];
+  try{localStorage.removeItem(csvKey)}catch(e){}
+  updateFilters();
+  $("dataStatus").textContent="Imported data removed.";
+ });
+ updateFilters();
+ $("dataStatus").textContent=cutoffRows.length+" records currently loaded.";
+}
+
+function notFound(){return "<h1>Page not found</h1><p>Return to the homepage.</p>"}
+
+function route(){
+ const path=decodeURIComponent(location.hash.replace(/^#\/?/,""))||"home";
+ const parts=path.split("/");
+ const home=parts[0]==="home";
+ $("home").classList.toggle("hidden",!home);
+ $("hero").classList.toggle("hidden",!home);
+ $("subpage").classList.toggle("hidden",home);
+ if(home)return;
+ let html="";
+ if(parts[0]==="predictor")html=predictorPage();
+ else if(parts[0]==="help")html=helpPage();
+ else{
+  const section=sections.find(s=>s.id===parts[0]);
+  if(!section)html=notFound();
+  else if(parts.length===1)html=sectionPage(section);
+  else{
+   const n=Number(parts[1]);
+   html=Number.isInteger(n)&&n>=0?topicPage(section,n):notFound();
+  }
+ }
+ $("pageBody").innerHTML=html;
+ if(parts[0]==="predictor")bindPredictor();
+ if(parts[0]==="compare"){
+  $("compareBtn").addEventListener("click",()=>{
+   const a=branches[Number($("branchA").value)];
+   const b=branches[Number($("branchB").value)];
+   $("compareResult").innerHTML=a===b
+    ?'<p>Please select two different branches.</p>'
+    :`<div class="two">
+       <div class="result"><strong>${esc(a)}</strong><p>Subjects, careers and verified placement details will be added here.</p></div>
+       <div class="result"><strong>${esc(b)}</strong><p>Subjects, careers and verified placement details will be added here.</p></div>
+      </div>`;
+  });
+ }
+ window.scrollTo(0,0);
+}
+
+document.addEventListener("click",e=>{
+ const btn=e.target.closest("[data-route]");
+ if(btn)go(btn.dataset.route);
+});
+
+$("themeBtn").addEventListener("click",()=>{
+ document.body.classList.toggle("dark");
+ $("themeBtn").textContent=document.body.classList.contains("dark")?"☀ Light Mode":"☾ Dark Mode";
+});
+
+try{
+ const saved=JSON.parse(localStorage.getItem(csvKey)||"[]");
+ if(Array.isArray(saved))cutoffRows=saved;
+}catch(e){cutoffRows=[]}
+
+renderHome();
+window.addEventListener("hashchange",route);
+route();
+</script>
 </body>
 </html>
