@@ -2,490 +2,1393 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Unofficial NIT Srinagar student hub for admissions, campus life, academics and careers.">
-<title>NIT Student Hub | Unofficial Student Guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="NIT Srinagar unofficial student guide for admissions, hostel, campus, academics, placements and student experiences.">
+<title>NIT Student Hub | Unofficial NIT Srinagar Guide</title>
+
 <style>
 :root{
-  --bg:#f3f6fc;--surface:#fff;--ink:#172540;--muted:#64748b;
-  --primary:#2454b5;--soft:#e9f0ff;--border:#dfe6f2;
-  --shadow:0 8px 25px rgba(27,50,90,.07)
+--bg:#f3f6fc;
+--card:#ffffff;
+--text:#172642;
+--muted:#64748b;
+--blue:#2456b5;
+--soft:#eaf1ff;
+--border:#dfe7f3;
+--green:#e9f8ef;
+--shadow:0 10px 30px #172b4d12
 }
 body.dark{
-  --bg:#101827;--surface:#1c293b;--ink:#edf3ff;
-  --muted:#b2bfd1;--primary:#8eb6ff;--soft:#283d5d;
-  --border:#40506a;--shadow:none
+--bg:#101827;
+--card:#1d293b;
+--text:#edf3ff;
+--muted:#b6c3d7;
+--blue:#94baff;
+--soft:#293e60;
+--border:#40516a;
+--green:#193e34;
+--shadow:none
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Arial,sans-serif;line-height:1.6}
-button,input,select,textarea{font:inherit}
-button,a{transition:.15s}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:system-ui,Arial,sans-serif;
+line-height:1.65
+}
+button,input,select{font:inherit}
 button{cursor:pointer}
-a{color:var(--primary)}
-.top{background:linear-gradient(120deg,#13295e,#285fc0);color:white;padding:17px max(18px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.brand{font-size:1.4rem;font-weight:800;letter-spacing:-.5px}
-.brand small{display:block;font-size:.7rem;font-weight:500;letter-spacing:.4px;color:#c9dafa}
-.top button{background:#ffffff22;color:white;border:1px solid #ffffff55;padding:9px 14px;border-radius:10px}
-nav{display:flex;gap:7px;flex-wrap:wrap}
-nav button{border:0;background:transparent;color:inherit;padding:9px 12px;border-radius:9px}
-nav button:hover,.top button:hover{background:#ffffff30}
-.hero{background:linear-gradient(135deg,#142e68,#3169cb);color:white;padding:62px 22px;text-align:center}
-.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.15;margin:0 0 15px}
-.hero p{max-width:650px;margin:0 auto 24px;color:#e1eaff}
-.hero button,.primary{background:#f6c85f!important;color:#172540!important;border:0!important;font-weight:700}
-.hero button{padding:13px 22px;border-radius:11px}
-.wrap{max-width:1120px;margin:auto;padding:32px 18px 60px}
-.section-title{margin:28px 0 18px;font-size:1.55rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}
-.card,.panel{background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:22px;box-shadow:var(--shadow)}
-.card{display:flex;flex-direction:column}
-.card:hover{border-color:var(--primary)}
-.icon{font-size:1.7rem}
-.card h3{margin:12px 0 5px}
-.card p{color:var(--muted);font-size:.93rem;margin:0 0 18px;flex:1}
-.btn{background:var(--primary);color:white;border:0;border-radius:9px;padding:10px 15px;text-align:center}
-body.dark .btn{color:#102039}
-.btn:hover{filter:brightness(.92)}
-.btn.secondary{background:var(--soft);color:var(--primary)}
-.panel{margin:20px 0}
-.topic{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;gap:12px;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:11px;padding:15px;margin:9px 0}
+a{color:var(--blue)}
+button:focus-visible,a:focus-visible,input:focus-visible,
+select:focus-visible{
+outline:3px solid #f6c85f;
+outline-offset:3px
+}
+header{
+position:sticky;
+top:0;
+z-index:20;
+background:#142e68ee;
+backdrop-filter:blur(14px);
+color:white;
+border-bottom:1px solid #ffffff22
+}
+.navbar{
+max-width:1180px;
+margin:auto;
+padding:12px 18px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+flex-wrap:wrap
+}
+.brand{
+display:flex;
+align-items:center;
+gap:12px
+}
+.brand img{
+width:53px;
+height:53px;
+object-fit:contain;
+background:white;
+border-radius:50%;
+padding:4px
+}
+.brand-title{
+font-size:1.4rem;
+font-weight:850;
+line-height:1.25
+}
+.brand-title small{
+display:block;
+font-size:.66rem;
+font-weight:500;
+letter-spacing:.8px;
+color:#d4e1ff;
+margin-top:4px
+}
+.navlinks{
+display:flex;
+gap:5px;
+flex-wrap:wrap
+}
+.navlinks button,.theme,.menu{
+border:1px solid #ffffff35;
+background:#ffffff15;
+color:white;
+padding:9px 12px;
+border-radius:10px
+}
+.navlinks button:hover,.theme:hover{
+background:#ffffff30
+}
+.menu{display:none}
+.hero{
+background:linear-gradient(120deg,#152e68,#316bd0);
+color:white;
+text-align:center;
+padding:66px 20px 74px
+}
+.hero h1{
+font-size:clamp(2rem,5vw,3.7rem);
+line-height:1.15;
+margin:0 0 16px;
+letter-spacing:-1px
+}
+.hero p{
+max-width:660px;
+margin:0 auto 25px;
+color:#e0eaff
+}
+.gold{
+background:#f6c85f;
+color:#172642;
+border:0;
+padding:14px 24px;
+border-radius:12px;
+font-weight:750
+}
+.gold:hover{background:#ffda80}
+.container{
+max-width:1180px;
+margin:auto;
+padding:30px 18px 65px
+}
+.section-title{
+font-size:1.6rem;
+margin:28px 0 17px
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
+gap:18px
+}
+.card,.panel{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:18px;
+padding:23px;
+box-shadow:var(--shadow)
+}
+.card{
+display:flex;
+flex-direction:column;
+transition:transform .2s
+}
+.card:hover{transform:translateY(-4px)}
+.card .icon{font-size:1.8rem}
+.card h3{margin:12px 0 7px}
+.card p{
+color:var(--muted);
+margin:0 0 20px;
+flex:1
+}
+.btn{
+background:var(--blue);
+color:white;
+border:0;
+border-radius:10px;
+padding:11px 17px
+}
+.dark .btn{color:#10213d}
+.btn.secondary{
+background:var(--soft);
+color:var(--blue)
+}
+.btn:hover{filter:brightness(.94)}
+.search{
+display:flex;
+gap:10px;
+max-width:750px;
+margin:0 auto 27px
+}
+input,select{
+width:100%;
+min-width:0;
+padding:12px;
+border:1px solid var(--border);
+border-radius:10px;
+background:var(--card);
+color:var(--text)
+}
+.search input{flex:1}
+.topic{
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+text-align:left;
+gap:12px;
+background:var(--card);
+color:var(--text);
+border:1px solid var(--border);
+border-radius:12px;
+padding:16px;
+margin:10px 0
+}
 .topic:hover{background:var(--soft)}
-.back{margin-bottom:20px}
 .muted{color:var(--muted)}
-.note{padding:14px 17px;background:var(--soft);border-radius:10px;border-left:4px solid var(--primary);margin:18px 0}
-label{display:block;font-weight:600;margin:12px 0 5px}
-input,select,textarea{width:100%;padding:11px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--ink)}
-input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #7ba9ff;outline-offset:2px}
-.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}
-.formgrid label{margin:0}
-.formgrid label span{display:block;margin-bottom:5px}
-.result{padding:14px;border-radius:10px;background:var(--soft);margin:12px 0}
-.badge{display:inline-block;padding:3px 9px;border-radius:30px;background:var(--soft);color:var(--primary);font-size:.78rem;font-weight:700}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.gallery figure{margin:0;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
-.gallery img{display:block;width:100%;height:190px;object-fit:cover}
-.gallery figcaption{padding:10px 13px;font-weight:600}
-.social{display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
-.social a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--ink);padding:12px;min-width:92px}
-.social .symbol{display:grid;place-items:center;width:56px;height:56px;border-radius:17px;background:var(--soft);color:var(--primary);font-size:1.45rem;font-weight:800}
-.social a:hover .symbol{background:var(--primary);color:white}
-footer{text-align:center;background:var(--surface);border-top:1px solid var(--border);padding:25px 16px;color:var(--muted);font-size:.88rem}
+.badge{
+display:inline-block;
+padding:4px 11px;
+background:var(--soft);
+color:var(--blue);
+border-radius:25px;
+font-size:.8rem;
+font-weight:700
+}
+.box{
+background:var(--soft);
+border-left:4px solid var(--blue);
+padding:18px;
+border-radius:12px;
+margin:16px 0
+}
+.box.student{
+background:var(--green);
+border-color:#25a36b
+}
+.box h3{margin-top:0}
+.panel{margin:18px 0}
+.panel h2{margin-top:0}
+.crumb{
+color:var(--muted);
+margin-bottom:22px;
+font-size:.9rem
+}
+.crumb button{
+border:0;
+background:transparent;
+color:var(--blue);
+cursor:pointer;
+padding:0
+}
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:15px
+}
+.gallery figure{
+margin:0;
+background:var(--card);
+border:1px solid var(--border);
+border-radius:14px;
+overflow:hidden
+}
+.gallery img{
+width:100%;
+height:190px;
+object-fit:cover;
+display:block
+}
+.gallery figcaption{
+padding:11px 14px;
+font-weight:600
+}
+.image-error{
+padding:14px;
+color:#b32635;
+font-size:.9rem
+}
+.social{
+display:flex;
+justify-content:center;
+gap:17px;
+flex-wrap:wrap
+}
+.social a{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:7px;
+min-width:90px;
+text-decoration:none;
+color:var(--text)
+}
+.social span{
+width:58px;
+height:58px;
+border-radius:17px;
+display:grid;
+place-items:center;
+background:var(--soft);
+color:var(--blue);
+font-size:1.5rem;
+font-weight:800
+}
+.social a:hover span{
+background:var(--blue);
+color:white
+}
+.formgrid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+gap:15px
+}
+label{display:block;font-weight:600}
+label span{
+display:block;
+margin-bottom:5px
+}
+.result{
+padding:16px;
+background:var(--soft);
+border-radius:12px;
+margin-top:15px
+}
+.two{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:15px
+}
+details{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:12px;
+padding:14px;
+margin:10px 0
+}
+summary{
+cursor:pointer;
+font-weight:650
+}
+ul,ol{padding-left:24px}
+li{margin:6px 0}
+footer{
+text-align:center;
+background:var(--card);
+border-top:1px solid var(--border);
+padding:28px 15px;
+color:var(--muted);
+font-size:.88rem
+}
 .hidden{display:none!important}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-details{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:13px;margin:10px 0}
-summary{cursor:pointer;font-weight:600}
-hr{border:0;border-top:1px solid var(--border);margin:22px 0}
-@media(max-width:600px){.hero{padding:42px 18px}.wrap{padding:20px 14px 40px}.top{padding:14px}.card{padding:18px}}
+@media(max-width:650px){
+.navbar{gap:10px}
+.menu{display:block}
+.navlinks{
+display:none;
+width:100%;
+flex-direction:column
+}
+.navlinks.open{display:flex}
+.navlinks button{text-align:left}
+.hero{padding:45px 17px}
+.container{padding:20px 14px 45px}
+.card{padding:19px}
+.search{flex-direction:column}
+.brand-title{font-size:1.15rem}
+.brand img{width:43px;height:43px}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.card{transition:none}
+}
 </style>
 </head>
+
 <body>
-<header class="top">
-  <div class="brand">NIT Student Hub
-    <small>UNOFFICIAL STUDENT PLATFORM</small>
-  </div>
-  <nav aria-label="Main navigation">
-    <button type="button" onclick="go('home')">Home</button>
-    <button type="button" onclick="go('admission')">Admission</button>
-    <button type="button" onclick="go('campus')">Campus</button>
-    <button type="button" onclick="go('academics')">Academics</button>
-    <button type="button" onclick="go('career')">Career</button>
-  </nav>
-  <button type="button" id="themeBtn">☾ Dark Mode</button>
+
+<header>
+<div class="navbar">
+
+<div class="brand">
+<img
+src="https://nitsri.ac.in/Department/TEQIP-III/nit.png"
+alt="NIT Srinagar emblem"
+onerror="this.style.display='none'">
+
+<div class="brand-title">
+NIT Student Hub
+<small>UNOFFICIAL STUDENT PLATFORM</small>
+</div>
+</div>
+
+<button id="menuBtn" class="menu" type="button"
+aria-expanded="false">☰ Menu</button>
+
+<nav id="nav" class="navlinks" aria-label="Main navigation">
+<button type="button" data-route="home">Home</button>
+<button type="button" data-route="admission">Admission</button>
+<button type="button" data-route="campus">Campus</button>
+<button type="button" data-route="academics">Academics</button>
+<button type="button" data-route="career">Career</button>
+</nav>
+
+<button id="themeBtn" class="theme" type="button">
+☾ Dark Mode
+</button>
+
+</div>
 </header>
 
-<div id="hero" class="hero">
-  <h1>Your Campus. Your Future.</h1>
-  <p>One place for admission, campus life, academics, careers and opportunities.</p>
-  <button type="button" onclick="go('predictor')">Explore Branch Predictor →</button>
+<section id="hero" class="hero">
+<h1>Your Campus.<br>Your Future.</h1>
+<p>
+One place for admission, campus life, academics,
+careers and opportunities.
+</p>
+<button class="gold" type="button" data-route="predictor">
+Explore Branch Predictor →
+</button>
+</section>
+
+<main class="container">
+
+<section id="home">
+
+<div class="search">
+<input id="searchInput" type="search"
+placeholder="Search hostel, fees, library, placements..."
+aria-label="Search website topics">
+<button id="searchBtn" class="btn" type="button">Search</button>
 </div>
 
-<main class="wrap">
-<div id="home">
-  <h2 class="section-title">Explore NIT Student Hub</h2>
-  <div id="homeCards" class="grid"></div>
+<h2 class="section-title">Explore NIT Student Hub</h2>
+<div id="cards" class="grid"></div>
+<p id="searchStatus" class="muted" role="status"></p>
 
-  <h2 class="section-title">NIT Srinagar Branch Predictor</h2>
-  <div class="panel">
-    <span class="badge">Admission Tool</span>
-    <h3>Find branches using your JEE Main rank</h3>
-    <p class="muted">Compare your rank with verified previous-year JoSAA and CSAB opening and closing ranks.</p>
-    <button type="button" class="btn" onclick="go('predictor')">Open Predictor →</button>
-  </div>
+<h2 class="section-title">Campus Photo Gallery</h2>
+<div id="gallery" class="gallery"></div>
 
-  <h2 class="section-title">Campus Photo Gallery</h2>
-  <div class="gallery" id="gallery"></div>
-  <p class="muted">Photos will appear when the matching images folder is uploaded with this website.</p>
+<h2 class="section-title" style="text-align:center">
+Help & Support
+</h2>
+<p class="muted" style="text-align:center">
+Student guidance and community links.
+</p>
 
-  <h2 class="section-title" style="text-align:center">Help & Support</h2>
-  <p class="muted" style="text-align:center">Connect with students through our community channels.</p>
-  <div class="social" id="social"></div>
-  <div style="text-align:center;margin-top:15px">
-    <button type="button" class="btn secondary" onclick="go('help')">New Student Help & Essentials →</button>
-  </div>
-</div>
+<div id="social" class="social"></div>
 
-<div id="subpage" class="hidden">
-  <button type="button" class="btn secondary back" onclick="history.back()">← Back</button>
-  <div id="pageBody"></div>
-</div>
+<p style="text-align:center;margin-top:24px">
+<button type="button" class="btn secondary" data-route="help">
+New Student Essentials →
+</button>
+</p>
+
+</section>
+
+<section id="page" class="hidden">
+
+<button id="backBtn" class="btn secondary" type="button">
+← Back
+</button>
+
+<div id="pageContent"></div>
+
+</section>
+
 </main>
 
 <footer>
-  <strong>NIT Student Hub</strong><br>
-  Unofficial student-made platform. Not affiliated with or endorsed by NIT Srinagar.<br>
-  Always verify admissions, fees, dates and seat information through official sources.
+<strong>NIT Student Hub</strong><br>
+Unofficial student-made guide. Not affiliated with or endorsed
+by NIT Srinagar.<br>
+Student Experience represents personal observations.
+Always verify current rules through official sources.
 </footer>
 
 <script>
 "use strict";
 
-/* WEBSITE CONTENT: EDIT THESE TOPICS LATER */
-const sections=[
-  {id:"admission",title:"Admission Guide",icon:"🎓",desc:"Counselling, documents, reporting and admission information.",
-   topics:["JoSAA & CSAB Counselling","Admission Checklist","Fee Structure & Waivers","Physical Reporting","Important Admission Dates"]},
-  {id:"campus",title:"Campus Life",icon:"🏛",desc:"Explore the campus, hostels, mess and student experiences.",
-   topics:["Interactive Campus Guide","Hostel & Mess Guide","Campus Photo Gallery","Student Experiences","Campus Facilities"]},
-  {id:"academics",title:"Academics",icon:"📚",desc:"Branches, subjects, notes, PYQs and academic resources.",
-   topics:["Branch-wise Syllabus","Notes & PYQs","Semester Planning","Academic Resources"]},
-  {id:"career",title:"Career",icon:"💼",desc:"Placements, internships, higher studies and career preparation.",
-   topics:["Placements","Internships","GATE & Higher Studies","Resume & Interview Preparation"]},
-  {id:"skills",title:"Skills",icon:"💻",desc:"Programming, technology and engineering projects.",
-   topics:["C, C++ & Python","Web Development","Core Engineering Projects","Git & GitHub"]},
-  {id:"opportunities",title:"Opportunities",icon:"🚀",desc:"Scholarships, competitions, research and announcements.",
-   topics:["Scholarships","Hackathons & Competitions","Research Opportunities","Important Announcements"]},
-  {id:"compare",title:"Compare Branches",icon:"⚖",desc:"Compare subjects, careers and higher-study paths.",
-   topics:[]}
-];
+const $ = id => document.getElementById(id);
 
-const branches=[
- "Chemical Engineering","Civil Engineering",
- "Computer Science and Engineering","Electrical Engineering",
- "Electronics and Communication Engineering","Information Technology",
- "Mechanical Engineering","Metallurgical and Materials Engineering"
-];
+const escapeHTML = value => String(value).replace(
+ /[&<>"']/g,
+ c => ({
+ "&":"&amp;",
+ "<":"&lt;",
+ ">":"&gt;",
+ '"':"&quot;",
+ "'":"&#39;"
+ })[c]
+);
 
-/* Replace empty URLs with your own links later */
-const socialLinks=[
- {name:"WhatsApp",icon:"☎",url:""},
- {name:"Instagram",icon:"◎",url:""},
- {name:"Telegram",icon:"➤",url:""},
- {name:"YouTube",icon:"▶",url:""}
-];
+const sources = {
+ institute:"https://nitsri.ac.in/",
+ admission:"https://admission.nitsri.ac.in/Pages/DisplayPages.aspx?page=caece",
+ fees:"https://nitsri.ac.in/uploaded_files/Fee_Structure_for_B.Tech._batch_2026.pdf",
+ documents:"https://nitsri.ac.in/uploaded_files/Documents_required_during_physical_reporting_Admission-2026.pdf",
+ registration:"https://nitsri.ac.in/uploaded_files/ADMISSION_FORM_REGISTRATION_NOTICE_FOR_B.TECH_2026.pdf",
+ josaa:"https://josaa.nic.in/",
+ csab:"https://csab.nic.in/",
+ nirf:"https://www.alumnimeet.nitsri.ac.in/uploaded_files/Engineering_2026.pdf",
+ placements:"https://nitsri.ac.in/Pages/Placements.aspx?lang=en"
+};
 
-const photos=[
- ["Main Building","images/MainBuilding.jpg"],
- ["Cricket Ground","images/crickGround.jpg"],
- ["Dal Lake","images/DalLake.jpg"],
- ["Dal Lake View","images/DalLakee.jpg"]
-];
-
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-
-function go(path){
- location.hash="#/"+path;
- if(location.hash==="#/"+path)route();
+const groups = [
+{
+id:"admission",
+title:"Admission Guide",
+icon:"🎓",
+desc:"Counselling, fees, documents and reporting.",
+topics:[
+["JoSAA & CSAB Counselling","counselling"],
+["Admission Checklist","checklist"],
+["Fee Structure & Waivers","fees"],
+["Physical Reporting","reporting"],
+["Important Admission Dates","dates"]
+]
+},
+{
+id:"campus",
+title:"Campus Life",
+icon:"🏛",
+desc:"Hostel, mess, library, sports and student life.",
+topics:[
+["Hostel Guide","hostel"],
+["Mess & Food","mess"],
+["Library","library"],
+["Sports & Gym","sports"],
+["Medical Facilities","medical"],
+["Campus Shops","shops"],
+["Clubs & Events","events"],
+["Travel & Transportation","travel"],
+["Weather & Winter Guide","weather"],
+["Campus Gallery","photos"]
+]
+},
+{
+id:"academics",
+title:"Academics",
+icon:"📚",
+desc:"Classes, attendance, exams, labs and resources.",
+topics:[
+["Classes & Timetable","classes"],
+["Attendance","attendance"],
+["Examinations","exams"],
+["Laboratory Facilities","labs"],
+["Notes & PYQs","notes"],
+["Branch-wise Syllabus","syllabus"]
+]
+},
+{
+id:"career",
+title:"Career",
+icon:"💼",
+desc:"Placement records, recruiters and internships.",
+topics:[
+["Placements","placements"],
+["Recruiters","recruiters"],
+["Internships","internships"],
+["GATE & Higher Studies","gate"]
+]
+},
+{
+id:"skills",
+title:"Skills",
+icon:"💻",
+desc:"Programming and practical engineering skills.",
+topics:[
+["Programming","programming"],
+["Web Development","webdev"],
+["Engineering Projects","projects"]
+]
+},
+{
+id:"opportunities",
+title:"Opportunities",
+icon:"🚀",
+desc:"Scholarships, competitions and announcements.",
+topics:[
+["Scholarships","scholarships"],
+["Competitions","competitions"],
+["Important Announcements","announcements"]
+]
+},
+{
+id:"compare",
+title:"Compare Branches",
+icon:"⚖",
+desc:"Explore engineering branches side by side.",
+topics:[]
 }
-function topicURL(section,index){return section+"/"+index}
+];
 
-function renderHome(){
- $("homeCards").innerHTML=sections.map(s=>`
-  <article class="card">
-   <div class="icon">${s.icon}</div>
-   <h3>${esc(s.title)}</h3>
-   <p>${esc(s.desc)}</p>
-   <button type="button" class="btn" data-route="${s.id}">Explore →</button>
-  </article>`).join("");
+const branches = [
+"Chemical Engineering",
+"Civil Engineering",
+"Computer Science and Engineering",
+"Electrical Engineering",
+"Electronics and Communication Engineering",
+"Information Technology",
+"Mechanical Engineering",
+"Metallurgical and Materials Engineering"
+];
 
- $("gallery").innerHTML=photos.map(([name,src])=>`
-  <figure><img src="${src}" alt="${esc(name)}" loading="lazy">
-  <figcaption>${esc(name)}</figcaption></figure>`).join("");
+/* IMAGE FILES MUST EXIST IN THE GITHUB images FOLDER */
 
- $("social").innerHTML=socialLinks.map(s=>`
-  <a href="${s.url ? esc(s.url) : '#/help'}"
-   ${s.url?'target="_blank" rel="noopener noreferrer"':''}
-   aria-label="${esc(s.name)}">
-   <span class="symbol">${s.icon}</span><span>${esc(s.name)}</span>
-  </a>`).join("");
+const photos = [
+["Main Building","images/MainBuilding.jpg"],
+["Cricket Ground","images/crickGround.jpg"],
+["Dal Lake","images/DalLake.jpg"],
+["Dal Lake View","images/DalLakee.jpg"]
+];
+
+const socialLinks = [
+{name:"WhatsApp",symbol:"☎",url:""},
+{name:"Instagram",symbol:"◎",url:""},
+{name:"Telegram",symbol:"➤",url:""},
+{name:"YouTube",symbol:"▶",url:""}
+];
+
+function externalLink(url,label){
+return `<a href="${url}" target="_blank"
+rel="noopener noreferrer">${escapeHTML(label)} ↗</a>`;
 }
 
-function sectionPage(s){
- if(s.id==="compare")return comparePage();
- return `<h1>${s.icon} ${esc(s.title)}</h1>
- <p class="muted">${esc(s.desc)}</p>
- <div class="note">Choose a topic to open its own information page.</div>
- ${s.topics.map((t,i)=>`
- <button type="button" class="topic" data-route="${topicURL(s.id,i)}">
- <span>${esc(t)}</span><span>→</span></button>`).join("")}`;
+function bullets(items){
+return "<ul>"+items.map(x=>`<li>${x}</li>`).join("")+"</ul>";
 }
 
-function topicPage(s,index){
- const title=s.topics[index];
- if(!title)return notFound();
- if(title==="Campus Photo Gallery")
-  return `<h1>Campus Photo Gallery</h1><div class="gallery">
-   ${photos.map(([n,src])=>`<figure><img src="${src}" alt="${esc(n)}"><figcaption>${esc(n)}</figcaption></figure>`).join("")}
-   </div>`;
+function officialBox(body,url){
+return `<div class="box">
+<h3>Official Information</h3>
+${body}
+<p>${externalLink(url,"Official Source")}</p>
+</div>`;
+}
 
- return `<h1>${esc(title)}</h1>
- <p class="muted">${esc(s.title)} / ${esc(title)}</p>
- <div class="panel">
- <span class="badge">Content Coming Soon</span>
- <h2>Information will be added here</h2>
- <p>This page is ready for verified information, photos, documents and useful links.</p>
- <p class="muted">Content will be added after verification from official sources or trusted student contributions.</p>
- </div>
- <div class="panel"><h3>Useful official sources</h3>
- <ul>
- <li><a href="https://nitsri.ac.in/" target="_blank" rel="noopener noreferrer">NIT Srinagar</a></li>
- <li><a href="https://josaa.nic.in/" target="_blank" rel="noopener noreferrer">JoSAA</a></li>
- <li><a href="https://csab.nic.in/" target="_blank" rel="noopener noreferrer">CSAB</a></li>
- </ul></div>`;
+function studentBox(body){
+return `<div class="box student">
+<h3>Student Experience</h3>
+${body}
+</div>`;
+}
+
+function article(title,body){
+return `<h1>${escapeHTML(title)}</h1>${body}`;
+}
+
+function comingSoon(title){
+return article(title,`
+<div class="panel">
+<span class="badge">Coming Soon</span>
+<p>Verified information and useful resources will be added here.</p>
+</div>`);
+}
+
+function galleryHTML(){
+return photos.map(([name,src])=>`
+<figure>
+<img
+src="${src}"
+alt="${escapeHTML(name)}"
+loading="lazy">
+<p class="image-error" hidden>
+Photo unavailable. Check the image file in GitHub.
+</p>
+<figcaption>${escapeHTML(name)}</figcaption>
+</figure>`).join("");
+}
+
+function setupGalleryErrors(root){
+root.querySelectorAll(".gallery img").forEach(img=>{
+img.addEventListener("error",()=>{
+img.style.display="none";
+const message=img.nextElementSibling;
+if(message)message.hidden=false;
+});
+});
+}
+
+const pages = {
+
+counselling(){
+return article("JoSAA & CSAB Counselling",
+officialBox(
+`<p>JoSAA conducts the main seat allocation process for
+participating institutes. CSAB Special counselling handles
+eligible vacant NIT+ seats after JoSAA.</p>
+<p>Students should check current eligibility, choice filling,
+seat acceptance fees and counselling schedules.</p>`,
+sources.josaa
+)+
+`<div class="panel">
+<h2>Useful Links</h2>
+${bullets([
+externalLink(sources.josaa,"JoSAA"),
+externalLink(sources.csab,"CSAB"),
+externalLink(sources.admission,"NIT Srinagar Admissions")
+])}
+</div>`);
+},
+
+checklist(){
+return article("Admission Checklist",
+officialBox(
+`<p>For the 2026 B.Tech admission batch, the institute
+listed the following important documents:</p>`+
+bullets([
+"JEE Main admit card and scorecard",
+"Provisional seat allotment letter",
+"Seat acceptance and partial admission fee proofs",
+"Class 10 and Class 12 certificates",
+"Medical certificate",
+"Government photo ID",
+"Migration and character certificates",
+"Applicable category and income certificates"
+])+
+`<p>Carry originals and self-attested photocopies according
+to the applicable institute notice.</p>`,
+sources.documents
+));
+},
+
+fees(){
+return article("Fee Structure & Waivers",
+officialBox(
+`<p><strong>B.Tech Admission Batch 2026</strong></p>`+
+bullets([
+"One-time non-refundable fee: ₹6,500",
+"Refundable institute security deposit: ₹12,000",
+"Semester institute fee, income above ₹5 lakh: ₹73,000",
+"Semester institute fee, income ₹1–5 lakh: ₹31,333",
+"Semester institute fee, income below ₹1 lakh: ₹10,500",
+"Semester institute fee for SC/ST/PwD: ₹10,500",
+"Semester hostel rent for hostellers: ₹8,000"
+])+
+`<p>Mess charges and other applicable payments should be
+checked separately. Fees may change for future batches.</p>`,
+sources.fees
+));
+},
+
+reporting(){
+return article("Physical Reporting",
+officialBox(
+`<p>For the 2026 admission batch, provisionally admitted
+B.Tech students were instructed to register through both
+SAMARTH and GAASH portals before physical reporting.</p>
+<p>Students were required to bring their registration
+printouts and applicable documents.</p>`,
+sources.registration
+)+
+studentBox(
+`<p>After counselling allotment, students visit campus for
+document verification. According to the student experience,
+hostel and room allotment follows verification.</p>`
+));
+},
+
+dates(){
+return article("Important Admission Dates",
+`<div class="box">
+<h3>Current Admission Notices</h3>
+<p>The 2026 admission cycle is historical reference.
+Students should check the latest official notices for
+current deadlines.</p>
+${externalLink(sources.admission,"NIT Srinagar Admissions")}
+</div>`);
+},
+
+hostel(){
+return article("Hostel Guide",
+studentBox(
+`<p>First-year B.Tech students are provided hostel
+accommodation. In the boys' hostel described by the student,
+rooms accommodate up to six students.</p>
+<p>A new boys' hostel is under construction, so arrangements
+may change.</p>`+
+bullets([
+"Separate boys' and girls' hostels",
+"Bed, study table, chair and storage",
+"Wi-Fi and electricity",
+"Washroom and hot-water facilities",
+"Mess located on the hostel ground floor"
+])+
+`<p>The rooms were described as comfortable. Confirm current
+hostel arrangements with the administration.</p>`
+));
+},
+
+mess(){
+return article("Mess & Food",
+studentBox(
+`<p>The hostel mess provides breakfast, lunch,
+evening snacks and dinner.</p>
+<p>Vegetarian and non-vegetarian options are available.
+Food quality was described as good, and a weekly menu
+is followed.</p>
+<p>Other food outlets are also available on campus.</p>`
+));
+},
+
+library(){
+return article("Library",
+studentBox(
+`<p>The library provides a very good environment for
+studying. Students can sit and study comfortably.</p>
+<p>During busy periods, seating space sometimes becomes full.</p>`
+));
+},
+
+sports(){
+return article("Sports & Gym",
+studentBox(
+`<p>Indoor and outdoor sports facilities are available.
+Students participate in intra-NIT and inter-NIT events.</p>
+<p>The gym is small and has limited capacity.
+According to the student experience, access involves
+an online application and random selection.</p>`
+));
+},
+
+medical(){
+return article("Medical Facilities",
+studentBox(
+`<p>Medical assistance was reported as available
+around the clock.</p>
+<p>Doctors were generally available from 9 AM to 5 PM,
+with medical assistants available outside those hours.</p>
+<p>Confirm current timings with the medical unit.</p>`
+));
+},
+
+shops(){
+return article("Campus Shops & Essentials",
+studentBox(
+`<p>Students can find everyday essentials inside campus.</p>`+
+bullets([
+"Buckets, mugs, shampoo and soap",
+"Mattresses, quilts and blankets",
+"Photocopy services",
+"Barber shop",
+"Other daily-use items"
+])+
+`<p>Prices were described as broadly comparable to outside
+shops, reducing the need to leave campus for basic shopping.</p>`
+));
+},
+
+events(){
+return article("Clubs & Events",
+studentBox(
+`<p>Student activities and events are organized under
+the Students' Gymkhana.</p>
+<p>Rang-e-Chinar is a notable campus fest.
+Intra-NIT and inter-NIT sports events take place.</p>
+<p>Coding and robotics activities exist but were described
+as less prominent and gradually developing.</p>`
+));
+},
+
+travel(){
+return article("Travel & Transportation",
+studentBox(
+`<p>Students arriving at Srinagar Airport or railway station
+can use a cab. Sharing a cab with other students can
+reduce travel costs.</p>`+
+bullets([
+"Buses are economical but may require transfers.",
+"Autos and cabs are available around transport points.",
+"Travelling by bike may be inconvenient with heavy luggage.",
+"Local buses are useful for travelling outside campus."
+])+
+`<p>According to the student experience, boys register
+entry and exit at the gate, while girls obtain a signed
+gate pass from the warden. Verify current hostel rules.</p>`
+));
+},
+
+weather(){
+return article("Weather & Winter Guide",
+studentBox(
+`<p>Winters are cold and snowfall occurs.
+Students reported winter vacations generally around
+mid-December to early February.</p>`+
+bullets([
+"Bring formal clothes, hoodies and warm jackets.",
+"Students sometimes arrange their own room blowers.",
+"Check hostel electrical appliance and safety rules.",
+"April to September is generally pleasant, with rain and greenery."
+])+
+`<p>Exact vacations depend on the official academic calendar.</p>`
+));
+},
+
+photos(){
+return article("Campus Photo Gallery",
+`<div class="gallery">${galleryHTML()}</div>`);
+},
+
+classes(){
+return article("Classes & Timetable",
+studentBox(
+`<p>Classes generally start around 9 AM and may extend
+up to 5 PM, with gaps between sessions.</p>
+<p>Average classroom time was described as approximately
+three hours daily. Saturday and Sunday are generally off,
+subject to the timetable.</p>`
+));
+},
+
+attendance(){
+return article("Attendance",
+studentBox(
+`<p>The student reported a 75% attendance requirement.
+Verify the current regulation and course-specific
+conditions through the academic office.</p>`
+));
+},
+
+exams(){
+return article("Examinations",
+studentBox(
+`<p>The assessment structure described by the student
+totals 100 marks:</p>`+
+bullets([
+"Attendance: 8 marks",
+"Quiz: 8 marks",
+"Assignment: 8 marks",
+"Mid-semester examination: 26 marks",
+"End-semester examination: 50 marks"
+])+
+`<p>The exact pattern may differ by course or regulation.</p>`
+));
+},
+
+labs(){
+return article("Laboratory Facilities",
+studentBox(
+`<p>Laboratory facilities were described as satisfactory
+and useful for practical learning and skill development.</p>`
+));
+},
+
+placements(){
+return article("Placements",
+officialBox(
+`<p>NIT Srinagar's NIRF Engineering 2026 submission reports
+these institute-level UG placement figures:</p>`+
+bullets([
+"2022–23: 446 placed; median salary ₹11 lakh",
+"2023–24: 413 placed; median salary ₹11 lakh",
+"2024–25: 440 placed; median salary ₹10.33 lakh"
+])+
+`<p>These are UG-wide figures, not branch-wise placement rates.</p>`,
+sources.nirf
+)+
+studentBox(
+`<p>The Training & Placement Cell is active.
+Placement opportunities have room for improvement.
+Non-CSE students also prepare for coding and
+software careers.</p>`
+));
+},
+
+recruiters(){
+return article("Recruiters",
+officialBox(
+`<p>For recruiter information, consult the institute's
+official placement notices and historical records.</p>
+<p>Historical recruiters should not be presented as
+current-year recruiters without confirmation.</p>`,
+sources.placements
+));
+},
+
+internships(){
+return article("Internships",
+studentBox(
+`<p>Students pursue internships, but comprehensive
+verified internship statistics are not yet available
+for this guide.</p>`
+));
+},
+
+gate(){return comingSoon("GATE & Higher Studies")},
+notes(){return comingSoon("Notes & PYQs")},
+syllabus(){return comingSoon("Branch-wise Syllabus")},
+programming(){return comingSoon("Programming")},
+webdev(){return comingSoon("Web Development")},
+projects(){return comingSoon("Engineering Projects")},
+scholarships(){return comingSoon("Scholarships")},
+competitions(){return comingSoon("Competitions")},
+
+announcements(){
+return article("Important Announcements",
+`<div class="panel">
+<p>Check the institute's official website for current notices.</p>
+${externalLink(sources.institute,"NIT Srinagar")}
+</div>`);
+}
+
+};
+
+function predictorPage(){
+return `
+<h1>NIT Srinagar Branch Predictor</h1>
+<p class="muted">
+Historical JoSAA and CSAB cutoff comparison.
+</p>
+
+<div class="box">
+<strong>Dataset status:</strong>
+The complete verified five-year NIT Srinagar cutoff dataset
+has not yet been integrated.
+This tool will not invent admission probabilities.
+</div>
+
+<div class="panel">
+<h2>Enter Your Details</h2>
+
+<div class="formgrid">
+
+<label><span>JEE Main Rank</span>
+<input id="rank" type="number" min="1"
+placeholder="Enter your rank"></label>
+
+<label><span>Counselling</span>
+<select id="counselling">
+<option>JoSAA</option>
+<option>CSAB</option>
+</select></label>
+
+<label><span>Category</span>
+<select id="category">
+<option>OPEN</option>
+<option>EWS</option>
+<option>OBC-NCL</option>
+<option>SC</option>
+<option>ST</option>
+</select></label>
+
+<label><span>Quota</span>
+<select id="quota">
+<option value="HS">Home State</option>
+<option value="OS">Other State</option>
+</select></label>
+
+<label><span>Seat Pool</span>
+<select id="gender">
+<option>Gender-Neutral</option>
+<option>Female-only</option>
+</select></label>
+
+</div>
+
+<p>
+<button id="predictBtn" type="button" class="btn">
+Check Branches →
+</button>
+</p>
+
+<div id="predictResult" role="status"></div>
+</div>
+
+<div class="panel">
+<h2>Official Cutoff Sources</h2>
+${externalLink("https://josaa.nic.in/or-cr/","JoSAA Opening & Closing Ranks")}
+<br>
+${externalLink("https://csab.nic.in/csab-special/","CSAB Special Cutoffs")}
+
+<p class="muted">
+JoSAA OPEN seats use CRL, reserved-category seats use
+respective category ranks, and CSAB Special uses All India CRL.
+</p>
+</div>`;
 }
 
 function comparePage(){
- return `<h1>⚖ Compare Branches</h1>
- <p class="muted">Choose two branches to compare their learning and career pathways.</p>
- <div class="panel">
- <div class="two">
- <label>First branch<select id="branchA">${branches.map((b,i)=>`<option value="${i}">${esc(b)}</option>`).join("")}</select></label>
- <label>Second branch<select id="branchB">${branches.map((b,i)=>`<option value="${i}" ${i===3?'selected':''}>${esc(b)}</option>`).join("")}</select></label>
- </div>
- <button type="button" class="btn" id="compareBtn">Compare</button>
- <div id="compareResult" aria-live="polite"></div>
- </div>`;
+return `
+<h1>Compare Branches</h1>
+<p class="muted">
+Choose two engineering branches.
+Detailed verified curriculum and career comparisons
+will be added gradually.
+</p>
+
+<div class="panel">
+
+<div class="two">
+
+<label><span>First Branch</span>
+<select id="branch1">
+${branches.map((b,i)=>
+`<option value="${i}">${escapeHTML(b)}</option>`).join("")}
+</select></label>
+
+<label><span>Second Branch</span>
+<select id="branch2">
+${branches.map((b,i)=>
+`<option value="${i}" ${i===3?"selected":""}>
+${escapeHTML(b)}</option>`).join("")}
+</select></label>
+
+</div>
+
+<p>
+<button id="compareBtn" class="btn" type="button">
+Compare Branches
+</button>
+</p>
+
+<div id="compareResult" role="status"></div>
+</div>`;
 }
 
 function helpPage(){
- return `<h1>Help & Support</h1>
- <p class="muted">Guidance for new students and campus life.</p>
- <div class="panel">
- <h2>New Student Essentials</h2>
- ${["What to pack for college","Winter clothing and weather","Hostel essentials","First semester preparation","Adjusting to campus life"].map(t=>`
- <details><summary>${esc(t)}</summary><p class="muted">Information coming soon. Verified guidance will be added here.</p></details>`).join("")}
- </div>
- <div class="panel"><h2>Connect With Us</h2>
- <p>Social media and group links will be added here.</p></div>`;
+const questions = [
+["What clothes should I bring?",
+"Bring formal clothes, hoodies and warm jackets."],
+["Can I buy essentials on campus?",
+"Buckets, toiletries, bedding and photocopy services are available."],
+["How can I reach NIT Srinagar?",
+"Shared cabs can reduce costs. Buses are cheaper but may require transfers."],
+["What about winter vacations?",
+"Winter breaks depend on the official academic calendar."]
+];
+
+return article("New Student Essentials",
+`<p class="muted">Practical guidance from Student Experience.</p>`+
+questions.map(([q,a])=>`
+<details>
+<summary>${escapeHTML(q)}</summary>
+<p>${escapeHTML(a)}</p>
+</details>`).join("")
+);
 }
 
-/* PREDICTOR: NO MADE-UP CUTOFFS
- CSV columns:
- counselling,year,round,branch,category,quota,gender,opening,closing
- JoSAA reserved-category ranks are category ranks.
- CSAB Special ranks are All India CRL ranks.
-*/
-let cutoffRows=[];
-const csvKey="nit-hub-cutoffs-v1";
+function sectionPage(group){
+if(group.id==="compare")return comparePage();
 
-function parseCSV(text){
- const lines=text.replace(/^\uFEFF/,"").trim().split(/\r?\n/);
- function fields(line){
-  const out=[];let value="",quoted=false;
-  for(let i=0;i<line.length;i++){
-   const c=line[i];
-   if(c==='"'&&quoted&&line[i+1]==='"'){value+='"';i++}
-   else if(c==='"'){quoted=!quoted}
-   else if(c===','&&!quoted){out.push(value.trim());value=""}
-   else value+=c;
-  }
-  if(quoted)throw Error("Unclosed quote in CSV.");
-  out.push(value.trim());return out;
- }
- const headers=fields(lines.shift()||"").map(s=>s.toLowerCase());
- const required=["counselling","year","round","branch","category","quota","gender","opening","closing"];
- if(!required.every(h=>headers.includes(h)))throw Error("CSV columns must be: "+required.join(", "));
- const rows=[];
- for(const line of lines){
-  if(!line.trim())continue;
-  const cells=fields(line),obj={};
-  headers.forEach((h,i)=>obj[h]=cells[i]||"");
-  obj.opening=Number(obj.opening.replace(/,/g,""));
-  obj.closing=Number(obj.closing.replace(/,/g,""));
-  obj.year=Number(obj.year);
-  if(!Number.isSafeInteger(obj.opening)||!Number.isSafeInteger(obj.closing)||
-     obj.opening<=0||obj.closing<obj.opening||
-     !Number.isInteger(obj.year)||obj.year<2000||obj.year>2100)
-     throw Error("Invalid rank or year in CSV.");
-  if(!["JoSAA","CSAB"].includes(obj.counselling)||
-     !["OPEN","EWS","OBC-NCL","SC","ST"].includes(obj.category)||
-     !["HS","OS"].includes(obj.quota)||
-     !["Gender-Neutral","Female-only"].includes(obj.gender)||
-     !obj.round||!obj.branch)
-     throw Error("Invalid counselling, category, quota, gender or branch.");
-  rows.push(obj);
- }
- if(!rows.length)throw Error("CSV contains no records.");
- return rows;
+return `
+<h1>${group.icon} ${escapeHTML(group.title)}</h1>
+<p class="muted">${escapeHTML(group.desc)}</p>
+
+<div class="panel">
+<h2>Explore Topics</h2>
+
+${group.topics.map(([title,key])=>`
+<button type="button" class="topic"
+data-route="topic/${key}">
+<span>${escapeHTML(title)}</span>
+<span>→</span>
+</button>`).join("")}
+
+</div>`;
 }
 
-function predictorPage(){
- return `<h1>🎯 NIT Srinagar Branch Predictor</h1>
- <p class="muted">Historical cutoff comparison for JoSAA and CSAB.</p>
- <div class="note"><strong>Important:</strong> This tool needs verified NIT Srinagar cutoff records.
- It does not fetch official data automatically. No admission guarantee is provided.
- For JoSAA, use CRL for OPEN and category rank for reserved seats. For CSAB Special, use All India CRL.</div>
- <div class="panel">
- <h2>Enter your details</h2>
- <div class="formgrid">
- <label><span>JEE Rank</span><input id="rank" type="number" min="1" max="999999999" placeholder="Enter rank"></label>
- <label><span>Counselling</span><select id="counselling"><option>JoSAA</option><option>CSAB</option></select></label>
- <label><span>Category</span><select id="category"><option>OPEN</option><option>EWS</option><option>OBC-NCL</option><option>SC</option><option>ST</option></select></label>
- <label><span>Quota</span><select id="quota"><option value="HS">Home State</option><option value="OS">Other State</option></select></label>
- <label><span>Seat pool</span><select id="gender"><option>Gender-Neutral</option><option>Female-only</option></select></label>
- <label><span>Year</span><select id="year"></select></label>
- <label><span>Round</span><select id="round"></select></label>
- </div>
- <p><button type="button" class="btn" id="predictBtn">Check Branches →</button></p>
- <div id="predictResult" aria-live="polite"></div>
- </div>
- <div class="panel">
- <h2>Load Verified Cutoff Data</h2>
- <p class="muted">Import a CSV prepared from official NIT Srinagar opening and closing ranks.
- Data is saved only in this browser. Do not mix JoSAA category ranks with CSAB CRL ranks.</p>
- <label for="csvFile">Select CSV file</label>
- <input id="csvFile" type="file" accept=".csv,text/csv">
- <p><button type="button" class="btn secondary" id="clearData">Remove Imported Data</button></p>
- <p id="dataStatus" role="status" class="muted"></p>
- <details><summary>Required CSV format</summary>
- <p class="muted">Columns: counselling,year,round,branch,category,quota,gender,opening,closing</p>
- <p class="muted">Use JoSAA or CSAB; HS or OS; Gender-Neutral or Female-only.
- Round values should match the official dataset. Import only NIT Srinagar rows.
- Exclude PwD/preparatory rows until those rank systems are separately supported.</p>
- </details>
- <p><a href="https://josaa.nic.in/" target="_blank" rel="noopener noreferrer">JoSAA official website ↗</a>
- &nbsp;|&nbsp;
- <a href="https://csab.nic.in/" target="_blank" rel="noopener noreferrer">CSAB official website ↗</a></p>
- </div>`;
+function renderCards(term=""){
+const query=term.toLowerCase();
+
+const matches=groups.filter(group=>{
+const searchable=[
+group.title,
+group.desc,
+...group.topics.map(topic=>topic[0])
+].join(" ").toLowerCase();
+
+return searchable.includes(query);
+});
+
+$("cards").innerHTML=matches.map(group=>`
+<article class="card">
+<div class="icon">${group.icon}</div>
+<h3>${escapeHTML(group.title)}</h3>
+<p>${escapeHTML(group.desc)}</p>
+<button type="button" class="btn"
+data-route="${group.id}">Explore →</button>
+</article>`).join("");
+
+$("searchStatus").textContent=
+matches.length ? "" : "No matching topics found.";
 }
 
-function updateFilters(){
- const c=$("counselling").value;
- const years=[...new Set(cutoffRows.filter(r=>r.counselling===c).map(r=>r.year))].sort((a,b)=>b-a);
- const year=$("year"),round=$("round");
- const oldYear=year.value,oldRound=round.value;
- year.replaceChildren();
- for(const y of years){const o=new Option(String(y),String(y));year.add(o)}
- if(years.includes(Number(oldYear)))year.value=oldYear;
- const rounds=[...new Set(cutoffRows.filter(r=>r.counselling===c&&r.year===Number(year.value)).map(r=>r.round))];
- round.replaceChildren();
- for(const r of rounds)round.add(new Option(r,r));
- if(rounds.includes(oldRound))round.value=oldRound;
- if(!years.length){year.add(new Option("No data",""));round.add(new Option("No data",""))}
+/* NAVIGATION */
+
+function navigate(path){
+const next="#/"+path;
+
+if(location.hash!==next){
+location.hash=next;
+}else{
+route();
+}
 }
 
-function predict(){
- const rank=Number($("rank").value);
- const out=$("predictResult");
- if(!Number.isSafeInteger(rank)||rank<1||rank>999999999){
-  out.textContent="Please enter a valid positive rank.";return;
- }
- const fields=["counselling","category","quota","gender","round"];
- const filtered=cutoffRows.filter(r=>
-  r.year===Number($("year").value)&&
-  fields.every(f=>r[f]===$(f)));
- if(!filtered.length){
-  out.innerHTML='<div class="note">No verified cutoff data available for this selection. Import matching official records first.</div>';
-  return;
- }
- const matches=filtered.filter(r=>rank<=r.closing).sort((a,b)=>a.closing-b.closing);
- const misses=filtered.filter(r=>rank>r.closing).sort((a,b)=>a.closing-b.closing);
- out.innerHTML=`<h3>Historical comparison</h3>
- <p class="muted">${matches.length} branch records have closing ranks at or above your rank.
- This is not a prediction of guaranteed allotment.</p>
- ${matches.map(r=>`<div class="result"><strong>${esc(r.branch)}</strong>
- <span class="badge">Within closing rank</span><br>
- Opening: ${r.opening.toLocaleString()} | Closing: ${r.closing.toLocaleString()}</div>`).join("")}
- ${!matches.length?'<p>No matching historical closing ranks for your selection.</p>':''}
- <details><summary>View ${misses.length} records outside the closing rank</summary>
- ${misses.map(r=>`<p>${esc(r.branch)}: Closing ${r.closing.toLocaleString()}</p>`).join("")}
- </details>`;
+/* BACK BUTTON: ONLY ONE LEVEL BACK */
+
+function goBackOneLevel(){
+let path;
+
+try{
+path=decodeURIComponent(
+location.hash.replace(/^#\/?/,"")
+)||"home";
+}catch(error){
+path="home";
 }
 
-function bindPredictor(){
- $("counselling").addEventListener("change",updateFilters);
- $("year").addEventListener("change",updateFilters);
- $("predictBtn").addEventListener("click",predict);
- $("csvFile").addEventListener("change",async e=>{
-  const file=e.target.files[0];if(!file)return;
-  try{
-   if(file.size>3*1024*1024)throw Error("CSV must be under 3 MB.");
-   const rows=parseCSV(await file.text());
-   cutoffRows=rows;
-   try{localStorage.setItem(csvKey,JSON.stringify(rows))}
-   catch(err){$("dataStatus").textContent="Loaded, but browser storage is unavailable."}
-   updateFilters();
-   $("dataStatus").textContent=`${rows.length} records loaded. Check source and year before using.`;
-  }catch(err){$("dataStatus").textContent=err.message}
- });
- $("clearData").addEventListener("click",()=>{
-  cutoffRows=[];
-  try{localStorage.removeItem(csvKey)}catch(e){}
-  updateFilters();
-  $("dataStatus").textContent="Imported data removed.";
- });
- updateFilters();
- $("dataStatus").textContent=cutoffRows.length+" records currently loaded.";
+if(path.startsWith("topic/")){
+const key=path.slice(6);
+
+const parent=groups.find(group=>
+group.topics.some(topic=>topic[1]===key)
+);
+
+navigate(parent ? parent.id : "home");
+return;
 }
 
-function notFound(){return "<h1>Page not found</h1><p>Return to the homepage.</p>"}
+navigate("home");
+}
 
 function route(){
- const path=decodeURIComponent(location.hash.replace(/^#\/?/,""))||"home";
- const parts=path.split("/");
- const home=parts[0]==="home";
- $("home").classList.toggle("hidden",!home);
- $("hero").classList.toggle("hidden",!home);
- $("subpage").classList.toggle("hidden",home);
- if(home)return;
- let html="";
- if(parts[0]==="predictor")html=predictorPage();
- else if(parts[0]==="help")html=helpPage();
- else{
-  const section=sections.find(s=>s.id===parts[0]);
-  if(!section)html=notFound();
-  else if(parts.length===1)html=sectionPage(section);
-  else{
-   const n=Number(parts[1]);
-   html=Number.isInteger(n)&&n>=0?topicPage(section,n):notFound();
-  }
- }
- $("pageBody").innerHTML=html;
- if(parts[0]==="predictor")bindPredictor();
- if(parts[0]==="compare"){
-  $("compareBtn").addEventListener("click",()=>{
-   const a=branches[Number($("branchA").value)];
-   const b=branches[Number($("branchB").value)];
-   $("compareResult").innerHTML=a===b
-    ?'<p>Please select two different branches.</p>'
-    :`<div class="two">
-       <div class="result"><strong>${esc(a)}</strong><p>Subjects, careers and verified placement details will be added here.</p></div>
-       <div class="result"><strong>${esc(b)}</strong><p>Subjects, careers and verified placement details will be added here.</p></div>
-      </div>`;
-  });
- }
- window.scrollTo(0,0);
+let path;
+
+try{
+path=decodeURIComponent(
+location.hash.replace(/^#\/?/,"")
+)||"home";
+}catch(error){
+path="home";
 }
 
-document.addEventListener("click",e=>{
- const btn=e.target.closest("[data-route]");
- if(btn)go(btn.dataset.route);
+const isHome=path==="home";
+
+$("home").classList.toggle("hidden",!isHome);
+$("hero").classList.toggle("hidden",!isHome);
+$("page").classList.toggle("hidden",isHome);
+
+$("nav").classList.remove("open");
+$("menuBtn").setAttribute("aria-expanded","false");
+
+if(isHome){
+window.scrollTo(0,0);
+return;
+}
+
+let html="";
+const group=groups.find(g=>g.id===path);
+
+if(group){
+html=sectionPage(group);
+}
+else if(path==="predictor"){
+html=predictorPage();
+}
+else if(path==="help"){
+html=helpPage();
+}
+else if(path.startsWith("topic/")){
+const key=path.slice(6);
+
+const owner=groups.find(g=>
+g.topics.some(topic=>topic[1]===key)
+);
+
+const breadcrumbs=`
+<div class="crumb">
+<button type="button" data-route="home">Home</button>
+/
+${owner
+? `<button type="button" data-route="${owner.id}">
+${escapeHTML(owner.title)}
+</button>`
+: "Topic"}
+</div>`;
+
+const renderer=pages[key];
+
+html=breadcrumbs+
+(typeof renderer==="function"
+? renderer()
+: comingSoon("Information"));
+}
+else{
+html=article("Page Not Found",
+`<p>The requested page does not exist.</p>`);
+}
+
+$("pageContent").innerHTML=html;
+
+setupGalleryErrors($("pageContent"));
+
+if(path==="predictor"){
+$("predictBtn").addEventListener("click",()=>{
+const raw=$("rank").value.trim();
+const rank=Number(raw);
+
+if(!raw||!Number.isSafeInteger(rank)||rank<1){
+$("predictResult").textContent=
+"Please enter a valid positive rank.";
+return;
+}
+
+$("predictResult").innerHTML=`
+<div class="result">
+<strong>Verified cutoff data required</strong>
+<p>
+Your rank has been entered, but admission chances
+cannot be calculated reliably until verified historical
+cutoff records are integrated.
+</p>
+</div>`;
+});
+}
+
+if(path==="compare"){
+$("compareBtn").addEventListener("click",()=>{
+const a=branches[Number($("branch1").value)];
+const b=branches[Number($("branch2").value)];
+
+if(a===b){
+$("compareResult").textContent=
+"Please select two different branches.";
+return;
+}
+
+$("compareResult").innerHTML=`
+<div class="two">
+<div class="result">
+<strong>${escapeHTML(a)}</strong>
+<p>Verified curriculum and career details coming soon.</p>
+</div>
+<div class="result">
+<strong>${escapeHTML(b)}</strong>
+<p>Verified curriculum and career details coming soon.</p>
+</div>
+</div>`;
+});
+}
+
+window.scrollTo(0,0);
+}
+
+/* INITIALIZE */
+
+$("gallery").innerHTML=galleryHTML();
+setupGalleryErrors($("gallery"));
+
+$("social").innerHTML=socialLinks.map(item=>`
+<a href="${item.url || "#/help"}"
+${item.url ? 'target="_blank" rel="noopener noreferrer"' : ""}
+aria-label="${escapeHTML(item.name)}">
+<span>${item.symbol}</span>
+${escapeHTML(item.name)}
+</a>`).join("");
+
+document.addEventListener("click",event=>{
+const button=event.target.closest("[data-route]");
+
+if(button){
+navigate(button.dataset.route);
+}
+});
+
+$("backBtn").addEventListener("click",goBackOneLevel);
+
+$("searchInput").addEventListener("input",event=>{
+renderCards(event.target.value.trim());
+});
+
+$("searchBtn").addEventListener("click",()=>{
+renderCards($("searchInput").value.trim());
+});
+
+$("menuBtn").addEventListener("click",()=>{
+const isOpen=$("nav").classList.toggle("open");
+$("menuBtn").setAttribute("aria-expanded",String(isOpen));
 });
 
 $("themeBtn").addEventListener("click",()=>{
- document.body.classList.toggle("dark");
- $("themeBtn").textContent=document.body.classList.contains("dark")?"☀ Light Mode":"☾ Dark Mode";
+const dark=document.body.classList.toggle("dark");
+
+$("themeBtn").textContent=
+dark ? "☀ Light Mode" : "☾ Dark Mode";
 });
 
-try{
- const saved=JSON.parse(localStorage.getItem(csvKey)||"[]");
- if(Array.isArray(saved))cutoffRows=saved;
-}catch(e){cutoffRows=[]}
-
-renderHome();
 window.addEventListener("hashchange",route);
+
+renderCards();
 route();
 </script>
+
 </body>
 </html>
